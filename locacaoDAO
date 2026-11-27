@@ -1,0 +1,133 @@
+package locadoraCarrinhos.view;
+
+import java.awt.GridLayout;
+import java.time.LocalDate;
+
+import javax.swing.JButton;
+import javax.swing.JComboBox;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JTextField;
+
+import locadoraCarrinhos.model.Cliente;
+import locadoraCarrinhos.model.Locacao;
+import locadoraCarrinhos.model.Veiculo;
+
+public class LocacaoDAO extends JFrame {
+
+    /**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
+	private JComboBox<Cliente> cbClientes;
+    private JComboBox<Veiculo> cbVeiculos;
+
+    private JTextField txtDataRetirada;
+
+    private JButton btnSalvar;
+
+    public LocacaoDAO() {
+
+        setTitle("Nova Locação");
+        setSize(450, 250);
+        setLocationRelativeTo(null);
+        setDefaultCloseOperation(DISPOSE_ON_CLOSE);
+
+        JPanel painel = new JPanel();
+        painel.setLayout(new GridLayout(4, 2, 10, 10));
+
+        painel.add(new JLabel("Cliente:"));
+
+        cbClientes = new JComboBox<>();
+        painel.add(cbClientes);
+
+        painel.add(new JLabel("Veículo:"));
+
+        cbVeiculos = new JComboBox<>();
+        painel.add(cbVeiculos);
+
+        painel.add(new JLabel("Data Retirada (AAAA-MM-DD):"));
+
+        txtDataRetirada = new JTextField();
+        painel.add(txtDataRetirada);
+
+        btnSalvar = new JButton("Abrir Locação");
+        painel.add(btnSalvar);
+
+        add(painel);
+
+        btnSalvar.addActionListener(e -> salvarLocacao());
+    }
+
+    private void salvarLocacao() {
+
+        try {
+
+            Cliente cliente =
+                    (Cliente) cbClientes.getSelectedItem();
+
+            Veiculo veiculo =
+                    (Veiculo) cbVeiculos.getSelectedItem();
+
+            String data = txtDataRetirada.getText();
+
+            if (cliente == null) {
+
+                JOptionPane.showMessageDialog(
+                        this,
+                        "Selecione um cliente."
+                );
+
+                return;
+            }
+
+            if (veiculo == null) {
+
+                JOptionPane.showMessageDialog(
+                        this,
+                        "Selecione um veículo."
+                );
+
+                return;
+            }
+
+            if (data.isEmpty()) {
+
+                JOptionPane.showMessageDialog(
+                        this,
+                        "Informe a data de retirada."
+                );
+
+                return;
+            }
+
+            Locacao locacao =
+                    new Locacao(
+                            cliente,
+                            veiculo,
+                            LocalDate.parse(data), null
+                    );
+
+            LocalDate anchor = null;
+			Locacao dao =
+                    new Locacao(cliente, veiculo, anchor, anchor);
+
+            dao.salvar(locacao);
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Locação cadastrada com sucesso!"
+            );
+
+        } catch (Exception e) {
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Erro ao cadastrar locação: "
+                            + e.getMessage()
+            );
+        }
+    }
+}
