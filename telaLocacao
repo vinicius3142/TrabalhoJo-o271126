@@ -1,0 +1,67 @@
+package locadoraCarrinhos.view;
+
+import javax.swing.*;
+import java.awt.*;
+
+public class TelaLocacao extends JFrame {
+
+
+	private static final long serialVersionUID = 1L;
+	private JComboBox<String> cbCliente;
+    private JComboBox<String> cbVeiculo;
+    private JTextField txtDataRetirada;
+
+    public TelaLocacao() {
+
+        setTitle("Nova Locação");
+        setSize(400, 250);
+        setLocationRelativeTo(null);
+        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+
+        setLayout(new GridLayout(4, 2));
+
+        add(new JLabel("Cliente:"));
+        cbCliente = new JComboBox<>();
+        cbCliente.addItem("Cliente 1");
+        cbCliente.addItem("Cliente 2");
+        add(cbCliente);
+
+        add(new JLabel("Veículo:"));
+        cbVeiculo = new JComboBox<>();
+        cbVeiculo.addItem("ABC-1234 - Sedan");
+        cbVeiculo.addItem("DEF-5678 - SUV");
+        cbVeiculo.addItem("GHI-9999 - Popular");
+        add(cbVeiculo);
+
+        add(new JLabel("Data Retirada:"));
+        txtDataRetirada = new JTextField();
+        add(txtDataRetirada);
+
+        JButton btnLocar = new JButton("Abrir Locação");
+        add(btnLocar);
+
+        btnLocar.addActionListener(e -> abrirLocacao());
+
+        setVisible(true);
+    }
+
+    private void abrirLocacao() {
+
+        if (txtDataRetirada.getText().trim().isEmpty()) {
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Informe a data de retirada!",
+                    "Erro",
+                    JOptionPane.ERROR_MESSAGE
+            );
+
+            return;
+        }
+
+        JOptionPane.showMessageDialog(
+                this,
+                "Locação aberta com sucesso!"
+        );
+    }
+}
