@@ -1,0 +1,81 @@
+package locadoraCarrinhos.view;
+
+import javax.swing.*;
+import java.awt.*;
+
+public class TelaCliente extends JFrame {
+
+    private static final long serialVersionUID = 1L;
+
+    private JTextField txtNome;
+    private JTextField txtCpf;
+    private JTextField txtTelefone;
+    private JTextField txtEmail;
+
+    public TelaCliente() {
+
+        setTitle("Cadastro de Cliente");
+        setSize(400, 300);
+        setLocationRelativeTo(null);
+        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+
+        setLayout(new GridLayout(5, 2));
+
+        add(new JLabel("Nome:"));
+        txtNome = new JTextField();
+        add(txtNome);
+
+        add(new JLabel("CPF:"));
+        txtCpf = new JTextField();
+        add(txtCpf);
+
+        add(new JLabel("Telefone:"));
+        txtTelefone = new JTextField();
+        add(txtTelefone);
+
+        add(new JLabel("Email:"));
+        txtEmail = new JTextField();
+        add(txtEmail);
+
+        JButton btnSalvar = new JButton("Salvar");
+        add(btnSalvar);
+
+        btnSalvar.addActionListener(e -> salvar());
+
+        setVisible(true);
+    }
+
+    private void salvar() {
+
+        if (txtNome.getText().trim().isEmpty()) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Nome obrigatório!",
+                    "Erro de Validação",
+                    JOptionPane.ERROR_MESSAGE
+            );
+            return;
+        }
+
+        if (txtCpf.getText().trim().isEmpty()) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "CPF obrigatório!",
+                    "Erro de Validação",
+                    JOptionPane.ERROR_MESSAGE
+            );
+            return;
+        }
+
+        JOptionPane.showMessageDialog(
+                this,
+                "Cliente cadastrado com sucesso!",
+                "Sucesso",
+                JOptionPane.INFORMATION_MESSAGE
+        );
+    }
+
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> new TelaCliente());
+    }
+}
