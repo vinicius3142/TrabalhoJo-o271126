@@ -1,0 +1,51 @@
+package locadoraCarrinhos.view;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.SQLException;
+
+import locadoraCarrinhos.model.Veiculo;
+
+public class VeiculoDAO {
+
+    public void salvar(Veiculo v) {
+
+        String sql =
+            "INSERT INTO veiculo("
+            + "marca, modelo, placa, cor, ano, "
+            + "valor_diaria, categoria, disponivel)"
+            + "VALUES(?,?,?,?,?,?,?,?)";
+
+        try (
+            Connection conn =
+                    ConexaoBD.conectar();
+
+            PreparedStatement stmt =
+                    conn.prepareStatement(sql)
+        ) {
+
+            stmt.setString(1, v.getMarca());
+            stmt.setString(2, v.getModelo());
+            stmt.setString(3, v.getPlaca());
+            stmt.setString(4, v.getCor());
+            stmt.setInt(5, v.getAno());
+            stmt.setDouble(6, v.getValorDiaria());
+
+            stmt.setString(
+                    7,
+                    v.getClass()
+                            .getSimpleName()
+            );
+
+            stmt.setBoolean(
+                    8,
+                    true
+            );
+
+            stmt.executeUpdate();
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+}
