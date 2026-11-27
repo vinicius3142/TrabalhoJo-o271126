@@ -1,0 +1,55 @@
+package locadoraCarrinhos.view;
+
+import javax.swing.JOptionPane;
+
+private void encerrarLocacao() {
+
+    try {
+
+        int dias = Integer.parseInt(txtDias.getText());
+
+        if (dias <= 0) {
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Informe uma quantidade válida de dias.",
+                    "Validação",
+                    JOptionPane.WARNING_MESSAGE
+            );
+
+            return;
+        }
+
+        Veiculo veiculo = locacao.veiculo();
+
+        double valorFinal =
+                veiculo.calcularValorFinal(dias);
+
+        Object lblValorFinal;
+		((Object) lblValorFinal).setText(
+                String.format("R$ %.2f", valorFinal)
+        );
+
+        veiculo.setDisponivel(true);
+
+        JOptionPane.showMessageDialog(
+                this,
+                "LOCAÇÃO ENCERRADA!\n\n" +
+                "Veículo: " + veiculo.getModelo() +
+                "\nCategoria: " +
+                veiculo.getClass().getSimpleName() +
+                "\nDias Utilizados: " + dias +
+                "\nValor Final: R$ " +
+                String.format("%.2f", valorFinal),
+                "Resumo do Contrato",
+                JOptionPane.INFORMATION_MESSAGE
+        );
+
+    } catch (NumberFormatException ex) {
+
+        JOptionPane.showInputDialog(
+                this,
+                "Digite apenas números no campo Dias."
+        );
+    }
+}
