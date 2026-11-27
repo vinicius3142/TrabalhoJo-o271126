@@ -1,0 +1,121 @@
+package locadoraCarrinhos.view;
+
+import java.awt.EventQueue;
+import java.awt.Font;
+
+import javax.swing.JButton;
+import javax.swing.JComboBox;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JTextField;
+import javax.swing.border.EmptyBorder;
+
+public class TelaLocacao2 extends JFrame {
+
+    private static final long serialVersionUID = 1L;
+    private JPanel contentPane;
+
+    private JComboBox<String> cbCliente;
+    private JComboBox<String> cbVeiculo;
+    private JTextField txtDataRetirada;
+
+    public static void main(String[] args) {
+        EventQueue.invokeLater(() -> {
+            try {
+                TelaLocacao2 frame = new TelaLocacao2();
+                frame.setVisible(true);
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        });
+    }
+
+    public TelaLocacao2() {
+
+        setTitle("Nova Locação");
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setBounds(100, 100, 550, 350);
+
+        contentPane = new JPanel();
+        contentPane.setLayout(null);
+        contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
+
+        setContentPane(contentPane);
+
+        JLabel lblTitulo = new JLabel("ABERTURA DE LOCAÇÃO");
+        lblTitulo.setFont(new Font("Arial", Font.BOLD, 18));
+        lblTitulo.setBounds(150, 20, 250, 30);
+        contentPane.add(lblTitulo);
+
+        JLabel lblCliente = new JLabel("Cliente:");
+        lblCliente.setBounds(50, 80, 100, 25);
+        contentPane.add(lblCliente);
+
+        cbCliente = new JComboBox<>();
+        cbCliente.setBounds(150, 80, 250, 25);
+
+        
+        cbCliente.addItem("João Silva");
+        cbCliente.addItem("Maria Souza");
+
+        contentPane.add(cbCliente);
+
+        JLabel lblVeiculo = new JLabel("Veículo:");
+        lblVeiculo.setBounds(50, 130, 100, 25);
+        contentPane.add(lblVeiculo);
+
+        cbVeiculo = new JComboBox<>();
+        cbVeiculo.setBounds(150, 130, 250, 25);
+
+        // Exemplo
+        cbVeiculo.addItem("Corolla - Sedan");
+        cbVeiculo.addItem("Compass - SUV");
+        cbVeiculo.addItem("Onix - Popular");
+
+        contentPane.add(cbVeiculo);
+
+        JLabel lblData = new JLabel("Data Retirada:");
+        lblData.setBounds(50, 180, 100, 25);
+        contentPane.add(lblData);
+
+        txtDataRetirada = new JTextField();
+        txtDataRetirada.setBounds(150, 180, 250, 25);
+        contentPane.add(txtDataRetirada);
+
+        JButton btnSalvar = new JButton("Abrir Locação");
+        btnSalvar.setBounds(120, 250, 140, 35);
+        contentPane.add(btnSalvar);
+
+        JButton btnLimpar = new JButton("Limpar");
+        btnLimpar.setBounds(280, 250, 120, 35);
+        contentPane.add(btnLimpar);
+
+        btnSalvar.addActionListener(e -> {
+
+            if (txtDataRetirada.getText().trim().isEmpty()) {
+
+                JOptionPane.showMessageDialog(
+                        null,
+                        "Informe a data de retirada!",
+                        "Validação",
+                        JOptionPane.WARNING_MESSAGE);
+
+                return;
+            }
+
+            JOptionPane.showMessageDialog(
+                    null,
+                    "Locação cadastrada com sucesso!");
+        });
+
+        btnLimpar.addActionListener(e -> {
+
+            cbCliente.setSelectedIndex(0);
+            cbVeiculo.setSelectedIndex(0);
+            txtDataRetirada.setText("");
+
+        });
+    }
+}
