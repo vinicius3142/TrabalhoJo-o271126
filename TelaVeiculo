@@ -1,0 +1,57 @@
+package locadoraCarrinhos.view;
+
+private void salvarVeiculo() {
+    try {
+        String marca = txtMarca.getText();
+        String modelo = txtModelo.getText();
+        String placa = txtPlaca.getText();
+        String cor = txtCor.getText();
+
+        int ano = Integer.parseInt(txtAno.getText());
+        double diaria = Double.parseDouble(txtDiaria.getText());
+
+        String categoria = cbCategoria.getSelectedItem().toString();
+
+        if (marca.isEmpty() || modelo.isEmpty() || placa.isEmpty()) {
+
+            JOptionPane.showMessageDialog(
+                this,
+                "Preencha todos os campos obrigatórios!",
+                "Erro",
+                JOptionPane.ERROR_MESSAGE
+            );
+
+            return;
+        }
+
+        JOptionPane.showMessageDialog(
+            this,
+            "Veículo cadastrado com sucesso!\n\n" +
+            "Categoria: " + categoria +
+            "\nMarca: " + marca +
+            "\nModelo: " + modelo +
+            "\nPlaca: " + placa +
+            "\nCor: " + cor +
+            "\nAno: " + ano +
+            "\nDiária: R$ " + diaria
+        );
+
+        txtMarca.setText("");
+        txtModelo.setText("");
+        txtPlaca.setText("");
+        txtCor.setText("");
+        txtAno.setText("");
+        txtDiaria.setText("");
+
+        cbCategoria.setSelectedIndex(0);
+
+    } catch (NumberFormatException e) {
+
+        JOptionPane.showMessageDialog(
+            this,
+            "Ano e valor da diária devem ser numéricos!",
+            "Erro",
+            JOptionPane.ERROR_MESSAGE
+        );
+    }
+}
